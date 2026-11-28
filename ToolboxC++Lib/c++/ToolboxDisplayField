@@ -32,10 +32,12 @@ int ToolboxDisplayField::getValue() {
 }
 
 int ToolboxDisplayField::getIntValue() {
-  char s[32];
   int size = this->getValue();
+  char *s = new char[size + 1];
   this->getValue(s, size);
-  return atoi(s);
+  int result = atoi(s);
+  delete s;
+  return result;
 }
 
 int ToolboxDisplayField::getValue(char *buffer, int bufSize) {
