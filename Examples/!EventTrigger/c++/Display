@@ -9,7 +9,6 @@ Display::Display(ObjectId objectId, ComponentId componentId, int flags, int even
 void Display::updateDisplay(int limit) {
   int value = this->getIntValue();
   value++;
-  this->setValue(value);
   if (value == limit) {
     this->setValue(0);
   } else {
