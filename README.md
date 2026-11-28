@@ -1,4 +1,4 @@
-# ToolboxLibrary
+# Toolbox C++ Library
 RiscOS DDE C++ Toolbox Library<br/>
 <p>Three libraries are included in this Repository, CommonC++Lib, RiscOSC++Lib and ToolboxC++Lib. CommonC++Lib contains a few general utilities, some of which are used by the other two libraries.
  RiscOSC++Lib contains classes which relate to the RiscOS operating system, currently this library is very limited and could be extended to include more features of RiscOS.
