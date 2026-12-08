@@ -1,0 +1,112 @@
+#include "ToolboxImageFile.h"
+
+ToolboxImageFile::ToolboxImageFile() : ToolboxGadget() {}
+
+ToolboxImageFile::ToolboxImageFile(ObjectId windowId, ComponentId gadgetId) : ToolboxGadget(windowId, gadgetId) {}
+
+ToolboxImageFile::ToolboxImageFile(ObjectId windowId, ComponentId gadgetId, unsigned int flags) : ToolboxGadget(windowId, gadgetId, flags) {}
+
+unsigned int ToolboxImageFile::getState() {
+  _kernel_swi_regs regs;
+  this->gadgetMethod(ToolboxImageFile_GetState, &regs);
+  return regs.r[0];
+}
+
+ToolboxImageFile& ToolboxImageFile::setState(unsigned int state) {
+  _kernel_swi_regs regs;
+  regs.r[4] = state;
+  this->gadgetMethod(ToolboxImageFile_SetState, &regs);
+  return *this;
+}
+
+ToolboxImageFile& ToolboxImageFile::setColour(unsigned int colour) {
+  _kernel_swi_regs regs;
+  regs.r[4] = colour;
+  this->gadgetMethod(ToolboxImageFile_SetColour, &regs);
+  return *this;
+}
+
+unsigned int ToolboxImageFile::getColour() {
+  _kernel_swi_regs regs;
+  this->gadgetMethod(ToolboxImageFile_GetColour, &regs);
+  return regs.r[0];
+}
+
+ToolboxImageFile& ToolboxImageFile::setValue(int filetype, char *data, int length) {
+  _kernel_swi_regs regs;
+  regs.r[4] = filetype;
+  regs.r[5] = (int) data;
+  regs.r[6] = length;
+  this->gadgetMethod(ToolboxImageFile_SetValue, &regs);
+  return *this;
+}
+
+void ToolboxImageFile::getValue(int& filetype, char& data, int& length) {
+  _kernel_swi_regs regs;
+  this->gadgetMethod(ToolboxImageFile_GetValue, &regs);
+  filetype = regs.r[0];
+  data = regs.r[1];
+  length = regs.r[2];
+}
+
+unsigned int ToolboxImageFile::getIndex() {
+  _kernel_swi_regs regs;
+  this->gadgetMethod(ToolboxImageFile_GetIndex, &regs);
+  return regs.r[0];
+}
+
+ToolboxImageFile& ToolboxImageFile::setIndex(unsigned int index) {
+  _kernel_swi_regs regs;
+  regs.r[4] = index;
+  this->gadgetMethod(ToolboxImageFile_SetIndex, &regs);
+  return *this;
+}
+
+unsigned int ToolboxImageFile::getQuality() {
+  _kernel_swi_regs regs;
+  this->gadgetMethod(ToolboxImageFile_GetQuality, &regs);
+  return regs.r[0];
+}
+
+ToolboxImageFile& ToolboxImageFile::setQuality(unsigned int quality) {
+  _kernel_swi_regs regs;
+  regs.r[4] = quality;
+  this->gadgetMethod(ToolboxImageFile_SetQuality, &regs);
+  return *this;
+}
+
+ToolboxImageFile& ToolboxImageFile::setColourMap(void *colourMap) {
+  _kernel_swi_regs regs;
+  regs.r[4] = (int) colourMap;
+  this->gadgetMethod(ToolboxImageFile_SetColourMap, &regs);
+  return *this;
+}
+
+ToolboxImageFile& ToolboxImageFile::setTransform(int transformType, void *transform) {
+  _kernel_swi_regs regs;
+  regs.r[4] = transformType;
+  regs.r[5] = (int) transform;
+  this->gadgetMethod(ToolboxImageFile_SetTransform, &regs);
+  return *this;
+}
+
+ToolboxImageFile& ToolboxImageFile::setScroll(int x, int y) {
+  _kernel_swi_regs regs;
+  regs.r[4] = x;
+  regs.r[5] = y;
+  this->gadgetMethod(ToolboxImageFile_SetScroll, &regs);
+  return *this;
+}
+
+void ToolboxImageFile::getScroll(int& x, int& y) {
+  _kernel_swi_regs regs;
+  this->gadgetMethod(ToolboxImageFile_GetScroll, &regs);
+  x = regs.r[0];
+  y = regs.r[1];
+}
+
+void ToolboxImageFile::getBounds(BBox& box) {
+  _kernel_swi_regs regs;
+  regs.r[4] = (int)&box;
+  this->gadgetMethod(ToolboxImageFile_GetBounds, &regs);
+}

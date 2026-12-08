@@ -1,0 +1,37 @@
+#ifndef __cplusplus
+#error Header file "ToolboxScrollbar.h" may only be used from C++
+#endif
+#pragma force_top_level
+#pragma include_only_once
+
+#ifndef __ToolboxScrollbar_h
+#define __ToolboxScrollbar_h
+
+#include "ClassType.h"
+#include "ToolboxGadget.h"
+#include "Scrollbar.h"
+
+class ToolboxScrollbar : public ToolboxGadget {
+  public:
+
+    ToolboxScrollbar();
+    ToolboxScrollbar(ObjectId windowId, ComponentId gadgetId);
+    ToolboxScrollbar(ObjectId windowId, ComponentId gadgetId, unsigned int flags);
+
+    unsigned int getState();
+    ToolboxScrollbar& setState(unsigned int);
+    ToolboxScrollbar& setBounds(unsigned int, unsigned int, unsigned int);
+    void getBounds(unsigned int&, unsigned int&, unsigned int&);
+    ToolboxScrollbar& setValue(unsigned int);
+    unsigned int getValue();
+    ToolboxScrollbar& setIncrements (unsigned int, unsigned int);
+    void getIncrements (unsigned int&, unsigned int&);
+    ToolboxScrollbar& setEvent(unsigned int);
+    unsigned int getEvent();
+
+    void showProperties() {}
+    char* getClassName() { return "ToolboxScrollbar";}
+    int getClassType() { return ClassType_ToolboxScrollbar;}
+};
+
+#endif

@@ -1,0 +1,76 @@
+#ifndef __cplusplus
+#error Header file "ToolboxImageFile.h" may only be used from C++
+#endif
+#pragma force_top_level
+#pragma include_only_once
+
+#ifndef __ToolboxImageFile_h
+#define __ToolboxImageFile_h
+
+#include "ClassType.h"
+#include "ToolboxGadget.h"
+
+typedef struct {
+  ToolboxEventHeader hdr;
+  int flags, smousex, smousey, imousex, imousey;
+} ToolboxImageFileClickedEvent;
+
+/* ImageFileGadget binary interface (must match Select) */
+#define IFG_Base                    0x4024
+#define IFG_TemplateSize            48
+#define IFG_RegType                 ((IFG_TemplateSize << 16) | IFG_Base)
+#define IFG_ValidFlags              0xC0000003u
+#define IFG_Features                0x00AA048Au
+
+#define IFG_NoBorder                0x00000001u
+#define IFG_ColourMapWhole          0x00000002u
+
+class ToolboxImageFile : public ToolboxGadget {
+  public:
+    enum {
+      ToolboxImageFile_GetState       = (IFG_Base + 0x00),   /* &4024 */
+      ToolboxImageFile_SetState,
+      ToolboxImageFile_SetColour,
+      ToolboxImageFile_GetColour,
+      ToolboxImageFile_SetValue,
+      ToolboxImageFile_GetValue,
+      ToolboxImageFile_GetIndex,
+      ToolboxImageFile_SetIndex,
+      ToolboxImageFile_GetQuality,
+      ToolboxImageFile_SetQuality,
+      ToolboxImageFile_SetColourMap,
+      ToolboxImageFile_SetTransform   = (IFG_Base + 0x0C),   /* &4030 */
+      ToolboxImageFile_SetScroll      = (IFG_Base + 0x0E),   /* &4032 */
+      ToolboxImageFile_GetScroll,
+      ToolboxImageFile_GetBounds,
+     /* Gadget_SetHelpMessage = 0x42 */               /* generic */
+    } Methods;
+
+typedef struct {
+    int xmin, ymin, xmax, ymax;
+} BBox;
+
+    ToolboxImageFile();
+    ToolboxImageFile(ObjectId windowId, ComponentId gadgetId);
+    ToolboxImageFile(ObjectId windowId, ComponentId gadgetId, unsigned int flags);
+
+    unsigned int getState();
+    ToolboxImageFile& setState(unsigned int);
+    ToolboxImageFile& setColour(unsigned int);
+    unsigned int getColour();
+    ToolboxImageFile& setValue(int, char*, int);
+    void getValue(int&, char&, int&);
+    unsigned int getIndex();
+    ToolboxImageFile& setIndex(unsigned int);
+    unsigned int getQuality();
+    ToolboxImageFile& setQuality(unsigned int);
+    ToolboxImageFile& setColourMap(void *);
+    ToolboxImageFile& setTransform(int, void *);
+    ToolboxImageFile& setScroll(int, int);
+    void getScroll(int&, int&);
+    void getBounds(BBox&);
+    /*Gadget_SetHelpMessage = 0x42*/
+
+};
+
+#endif

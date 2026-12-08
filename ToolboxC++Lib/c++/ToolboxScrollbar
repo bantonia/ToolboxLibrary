@@ -1,0 +1,76 @@
+#include "ToolboxScrollbar.h"
+
+ToolboxScrollbar::ToolboxScrollbar() : ToolboxGadget() {}
+ToolboxScrollbar::ToolboxScrollbar(ObjectId windowId, ComponentId gadgetId) : ToolboxGadget(windowId, gadgetId) {}
+ToolboxScrollbar::ToolboxScrollbar(ObjectId windowId, ComponentId gadgetId, unsigned int flags) : ToolboxGadget(windowId, gadgetId, flags) {}
+
+unsigned int ToolboxScrollbar::getState() {
+  _kernel_swi_regs regs;
+  this->gadgetMethod(Scrollbar_GetState, &regs);
+  return regs.r[0];
+}
+
+ToolboxScrollbar& ToolboxScrollbar::setState(unsigned int state) {
+  _kernel_swi_regs regs;
+  regs.r[4] = state;
+  this->gadgetMethod(Scrollbar_SetState, &regs);
+  return *this;
+}
+
+ToolboxScrollbar& ToolboxScrollbar::setBounds(unsigned int lower, unsigned int upper, unsigned int visible) {
+  _kernel_swi_regs regs;
+  regs.r[4] = lower;
+  regs.r[5] = upper;
+  regs.r[6] = visible;
+  this->gadgetMethod(Scrollbar_SetBounds, &regs);
+  return *this;
+}
+
+void ToolboxScrollbar::getBounds(unsigned int& lower, unsigned int& upper, unsigned int& visible) {
+  _kernel_swi_regs regs;
+  this->gadgetMethod(Scrollbar_GetBounds, &regs);
+  if (lower != NULL) lower = regs.r[0];
+  if (upper != NULL) upper = regs.r[1];
+  if (visible != NULL) visible = regs.r[2];
+}
+
+ToolboxScrollbar& ToolboxScrollbar::setValue(unsigned int value) {
+  _kernel_swi_regs regs;
+  regs.r[4] = value;
+  this->gadgetMethod(Scrollbar_SetValue, &regs);
+  return *this;
+}
+
+unsigned int ToolboxScrollbar::getValue() {
+  _kernel_swi_regs regs;
+  this->gadgetMethod(Scrollbar_GetValue, &regs);
+  return regs.r[0];
+}
+
+ToolboxScrollbar& ToolboxScrollbar::setIncrements(unsigned int line, unsigned int page) {
+  _kernel_swi_regs regs;
+  regs.r[4] = line;
+  regs.r[5] = page;
+  this->gadgetMethod(Scrollbar_SetIncrements, &regs);
+  return *this;
+}
+
+void ToolboxScrollbar::getIncrements(unsigned int& line, unsigned int& page) {
+  _kernel_swi_regs regs;
+  this->gadgetMethod(Scrollbar_GetIncrements, &regs);
+  if (line != NULL) line = regs.r[0];
+  if (page != NULL) page = regs.r[1];
+}
+
+ToolboxScrollbar& ToolboxScrollbar::setEvent(unsigned int eventCode) {
+  _kernel_swi_regs regs;
+  regs.r[4] = eventCode;
+  this->gadgetMethod(Scrollbar_SetEvent, &regs);
+  return *this;
+}
+
+unsigned int ToolboxScrollbar::getEvent() {
+  _kernel_swi_regs regs;
+  this->gadgetMethod(Scrollbar_GetEvent, &regs);
+  return regs.r[0];
+}

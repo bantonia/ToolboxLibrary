@@ -15,6 +15,8 @@
 #include "progressbar.h"
 #include "partitionbar.h"
 #include "spritegrid.h"
+#include "ToolboxImageFile.h"
+#include "Scrollbar.h"
 
 class ToolboxEvents {
   public:
@@ -108,6 +110,8 @@ class ToolboxEvents {
 
       ScrollListSelection          =  0x140181,
 
+      ScrollbarPositionChanged     =  0x140183,
+
       TreeViewNodeSelected         =  0x140280,
       TreeViewNodeExpanded,        // 0x140281
       TreeViewNodeRenamed,         // 0x140282
@@ -120,6 +124,7 @@ class ToolboxEvents {
 // Unified Toolbox Events
       ProgressBarComplete          =  0x14F100,
       SpriteGridClicked            =  0x14F200,
+      ImageFileClicked             =  0x140240,
       PartitionBarSelection        =  0x14F400
     };
 
@@ -336,9 +341,11 @@ class ToolboxEvents {
     virtual void toolActionSelection(){}
 
 // Unified Toolbox events
-    virtual void progressBarComplete() {}
-    virtual void spritegridClicked() {}
-    virtual void partitionBarSelection() {}
+    virtual void scrollbarPositionChanged(){}
+    virtual void progressBarComplete(){}
+    virtual void spritegridClicked(){}
+    virtual void partitionBarSelection(){}
+    virtual void imageFileClicked(){}
 
     virtual void reservedToolboxInterApplicationProtocol(){}
     virtual void reservedToolboxModuleEvent(){}

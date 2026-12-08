@@ -55,7 +55,9 @@ enum {
   ClassType_ToolboxLabelledBox,
   ClassType_ToolboxProgressBar,
   ClassType_ToolboxPartitionBar,
-  ClassType_ToolboxGDivider
+  ClassType_ToolboxGDivider,
+  ClassType_ToolboxImageFile,
+  ClassType_ToolboxScrollbar
 };
 
 #endif

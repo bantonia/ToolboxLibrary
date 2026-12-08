@@ -7,7 +7,7 @@ ToolboxGDivider::ToolboxGDivider(ObjectId windowId, ComponentId gadgetId) : Tool
 ToolboxGDivider::ToolboxGDivider(ObjectId windowId, ComponentId gadgetId, unsigned int flags) : ToolboxGadget(windowId, gadgetId, flags) {}
 
 ToolboxGDivider::~ToolboxGDivider() {
-  remove();
+  //remove();
 }
 
 ComponentId ToolboxGDivider::add(int window_handle, DividerGadget *divider) {

@@ -40,11 +40,22 @@ ToolboxEventTrigger::~ToolboxEventTrigger() {
 void ToolboxEventTrigger::eventDispatcher() {
   if (head != NULL) {
     ToolboxEventBlock *p = (ToolboxEventBlock *)head;
+    unsigned int timeDiff;
     unsigned int nowTime = OS::readMonotonicTime();
+    if (nowTime < lastTime) {
+// Rollover of OS::readMonotonicTime()
+      timeDiff = (0xFFFFFFFF - lastTime) + nowTime;
+    } else {
+      timeDiff = nowTime - lastTime;
+    }
     while(p != NULL) {
-// Note: Rollover of OS::readMonotonicTime() not taken into consideration
-      if((p->delay_count - ((int)(nowTime - lastTime))) <= 0) {
-        p->delay_count = p->delay;
+      int diff = p->delay_count - ((int)timeDiff);
+      if(diff <= 0) {
+        if ((p->delay + diff) < 0) {
+          p->delay_count = p->delay;
+        } else {
+          p->delay_count = p->delay + diff;
+        }
         //***** call Toolbox_RaiseToolboxEvent here ******
         ToolboxEvent event;
         event.hdr.size = 16;
@@ -53,7 +64,7 @@ void ToolboxEventTrigger::eventDispatcher() {
         event.hdr.flags = 0;
         ToolboxCoreObj::raiseToolboxEvent(0, p->objectId, p->componentId, &event);
       } else {
-        p->delay_count -= (nowTime - lastTime);
+        p->delay_count -= (timeDiff);
       }
       p = (ToolboxEventBlock *)(p->next);
     }

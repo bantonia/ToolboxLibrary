@@ -70,15 +70,15 @@ int ToolboxProgressBar::getEvent() {
   return regs.r[0];
 }
 
-ToolboxProgressBar& ToolboxProgressBar::setColour(int colour) {
+ToolboxProgressBar& ToolboxProgressBar::setColour(unsigned int colour) {
   _kernel_swi_regs regs;
   regs.r[4] = colour;
   this->gadgetMethod(ProgressBar_SetColour, &regs);
   return *this;
 }
 
-int ToolboxProgressBar::getColour() {
+unsigned int ToolboxProgressBar::getColour() {
   _kernel_swi_regs regs;
   this->gadgetMethod(ProgressBar_GetColour, &regs);
-  return regs.r[0];
+  return (unsigned int)regs.r[0];
 }

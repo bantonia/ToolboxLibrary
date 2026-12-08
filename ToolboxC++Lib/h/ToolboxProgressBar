@@ -26,8 +26,8 @@ class ToolboxProgressBar : public ToolboxGadget {
     ToolboxProgressBar& step();
     ToolboxProgressBar& setEvent(int);
     int getEvent();
-    ToolboxProgressBar& setColour(int);
-    int getColour();
+    ToolboxProgressBar& setColour(unsigned int);
+    unsigned int getColour();
 
     void showProperties() {}
     char* getClassName() { return "ToolboxProgressBar";}
