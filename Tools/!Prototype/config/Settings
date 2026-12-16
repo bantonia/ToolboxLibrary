@@ -13,10 +13,10 @@ Directories:c++,h,o
 ResPrefix:Res_
 #
 # BraceStyle can be either staggered or matched
-BraceStyle:matched
+BraceStyle:staggered
 #
 # Indentation, accepted values 0-4
-Indentation:4
+Indentation:2
 #
 # Options menu choices 
 # To be ticked set as ticked, Unticked leave clear and end the line with a colon.

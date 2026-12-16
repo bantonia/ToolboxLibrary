@@ -1,4 +1,4 @@
 Set Prototype$Dir <Obey$Dir>
 IconSprites <Obey$Dir>.!Sprites
-wimpslot -min 8096K -max 8096K
+wimpslot -min 1024K -max 1024K
 Run <Prototype$Dir>.!RunImage
